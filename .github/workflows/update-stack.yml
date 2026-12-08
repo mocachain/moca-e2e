@@ -28,6 +28,7 @@ jobs:
           app-id: ${{ secrets.GH_APP_ID }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
           owner: mocachain
+          repositories: moca-e2e
       - uses: actions/checkout@v5
         with:
           ref: main

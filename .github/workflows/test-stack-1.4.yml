@@ -50,6 +50,13 @@ jobs:
       sp_sha: ${{ steps.shas.outputs.sp_sha }}
       cmd_sha: ${{ steps.shas.outputs.cmd_sha }}
     steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: mocachain
       - uses: actions/checkout@v5
 
       - name: Install tools
@@ -66,7 +73,7 @@ jobs:
         timeout-minutes: 5
         run: ./scripts/clone-repos.sh "$STACK_FILE"
         env:
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
 
       - name: Resolve component SHAs
         id: shas
@@ -83,7 +90,7 @@ jobs:
         run: ./scripts/build.sh local
         env:
           IMAGE_MODE: cache
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
 
   e2e:
     needs: build
@@ -102,6 +109,13 @@ jobs:
       SP_SHA: ${{ needs.build.outputs.sp_sha }}
       CMD_SHA: ${{ needs.build.outputs.cmd_sha }}
     steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: mocachain
       - uses: actions/checkout@v5
 
       - name: Install tools

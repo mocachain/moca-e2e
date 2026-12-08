@@ -1,8 +1,8 @@
 # Copy this workflow into each source repo at .github/workflows/notify-e2e.yml
 # It fires a repository_dispatch to the moca-e2e hub when code merges to main.
 #
-# Required secrets: GH_APP_ID and GH_APP_PRIVATE_KEY (moca-e2e-bot App, installed on this repo).
-# The minted token is limited to mocachain/moca-e2e.
+# Required secrets: GH_APP_ID and GH_APP_PRIVATE_KEY (moca-e2e-bot App), shared with this repo.
+# The App only needs to be installed on mocachain/moca-e2e; the minted token is limited to it.
 
 name: Notify E2E Hub
 

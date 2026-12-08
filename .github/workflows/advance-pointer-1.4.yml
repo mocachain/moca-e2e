@@ -24,14 +24,22 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.workflow_run.conclusion == 'success'
     steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: mocachain
+          repositories: moca-e2e
       - uses: actions/checkout@v5
         with:
-          token: ${{ secrets.E2E_HUB_PAT }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Find rolling PR
         id: pr
         env:
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           PR_NUMBER=$(gh pr list --head "$ROLLING_BRANCH" --json number,mergeable --jq '.[0] | select(.mergeable == "MERGEABLE") | .number // empty')
           if [ -z "$PR_NUMBER" ]; then
@@ -47,7 +55,7 @@ jobs:
         if: steps.pr.outputs.found == 'true'
         id: checks
         env:
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           PR_NUMBER="${{ steps.pr.outputs.number }}"
           STATUS=$(gh pr checks "$PR_NUMBER" --json bucket --jq '[.[] | .bucket] | if all(. == "pass") then "pass" else "fail" end')
@@ -62,7 +70,7 @@ jobs:
       - name: Merge rolling PR
         if: steps.pr.outputs.found == 'true' && steps.checks.outputs.passed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           PR_NUMBER="${{ steps.pr.outputs.number }}"
           echo "Merging 1.4 rolling PR #$PR_NUMBER — advancing release/1.4 known-good pointer"
@@ -71,7 +79,7 @@ jobs:
       - name: Notify on failure
         if: steps.pr.outputs.found == 'true' && steps.checks.outputs.passed == 'false'
         env:
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           PR_NUMBER="${{ steps.pr.outputs.number }}"
           PR_URL=$(gh pr view "$PR_NUMBER" --json url --jq '.url')

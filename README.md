@@ -171,7 +171,7 @@ Shared helpers live in `tests/libs/`. `exec_moca_cmd`, `exec_moca_cmd_signed`, `
 ## Adding a source repo
 
 1. Copy `notify-template/notify-e2e.yml` into the source repo at `.github/workflows/`
-2. Ensure the `E2E_HUB_PAT` org-level secret is accessible
+2. Share the `GH_APP_ID` and `GH_APP_PRIVATE_KEY` org-level secrets with the source repo. The `moca-e2e-bot` App only needs to be installed on `mocachain/moca-e2e`: the workflow mints a token limited to that repo
 3. Add the component to `stack.yaml`
 
 ## Adding tests

@@ -1,7 +1,8 @@
 # Copy this workflow into each source repo at .github/workflows/notify-e2e.yml
 # It fires a repository_dispatch to the moca-e2e hub when code merges to main.
 #
-# Required secret: E2E_HUB_PAT (PAT with repo scope, access to moca-e2e)
+# Required secrets: GH_APP_ID and GH_APP_PRIVATE_KEY (moca-e2e-bot App), shared with this repo.
+# The App only needs to be installed on mocachain/moca-e2e; the minted token is limited to it.
 
 name: Notify E2E Hub
 
@@ -13,10 +14,18 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: mocachain
+          repositories: moca-e2e
       - name: Dispatch to moca-e2e
         uses: peter-evans/repository-dispatch@v3
         with:
-          token: ${{ secrets.E2E_HUB_PAT }}
+          token: ${{ steps.app-token.outputs.token }}
           repository: mocachain/moca-e2e
           event-type: repo-updated
           client-payload: >-

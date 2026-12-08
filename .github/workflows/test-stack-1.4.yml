@@ -65,8 +65,6 @@ jobs:
       - name: Clone repos at stack refs
         timeout-minutes: 5
         run: ./scripts/clone-repos.sh "$STACK_FILE"
-        env:
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
 
       - name: Resolve component SHAs
         id: shas
@@ -83,7 +81,6 @@ jobs:
         run: ./scripts/build.sh local
         env:
           IMAGE_MODE: cache
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
 
   e2e:
     needs: build

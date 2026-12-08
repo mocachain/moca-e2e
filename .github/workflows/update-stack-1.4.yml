@@ -40,10 +40,18 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: mocachain
+          repositories: moca-e2e
       - uses: actions/checkout@v5
         with:
           ref: main
-          token: ${{ secrets.E2E_HUB_PAT }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Install yq
         run: |
@@ -52,7 +60,7 @@ jobs:
 
       - name: Refresh rolling components to release/1.4.x HEAD
         env:
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           : > /tmp/stack-changes
           for COMPONENT in $ROLLING_COMPONENTS; do
@@ -98,7 +106,7 @@ jobs:
       - name: Create or update PR
         if: steps.changes.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           EXISTING_PR=$(gh pr list --head "$ROLLING_BRANCH" --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING_PR" ]; then

@@ -63,8 +63,6 @@ jobs:
       - name: Clone repos at stack.yaml refs
         timeout-minutes: 5
         run: ./scripts/clone-repos.sh stack.yaml
-        env:
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
 
       - name: Resolve component SHAs
         id: shas
@@ -81,7 +79,6 @@ jobs:
         run: ./scripts/build.sh local
         env:
           IMAGE_MODE: cache
-          GH_TOKEN: ${{ secrets.E2E_HUB_PAT }}
 
   # Run the suite in parallel shards, each on its own 9-SP cluster built from the
   # pulled images. Wall-clock ≈ the slowest shard instead of the full test phase.

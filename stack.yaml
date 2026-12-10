@@ -8,10 +8,10 @@ components:
     ref: a9b917f69ae1f3c5f5ea47c2e6bf00aa63f0fec5
   moca-storage-provider:
     repo: mocachain/moca-storage-provider
-    ref: 79552be9aee4210f5fc59a8a54699696b7226ffc
+    ref: ae37d7e2a112b05aa97f7096a4a9d6c12078a5e7
   moca-cmd:
     repo: mocachain/moca-cmd
-    ref: 4ba6a6c41d0c9d6bcec55e3db153fd8fbc8ec4ca
+    ref: 43e181da85dec51197ecadd2048618c664b96d99
   moca-juno:
     repo: mocachain/moca-juno
     ref: 31ec90965d72da85e4075ca36f9b6733eb2704a8

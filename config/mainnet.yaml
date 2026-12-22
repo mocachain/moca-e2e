@@ -3,8 +3,8 @@ environment: mainnet
 
 chain:
   chain_id: moca_2288-1
-  rpc: https://tm-rpc.mocachain.dev
+  rpc: https://tm-rpc.mocachain.org
   grpc: grpc.mocachain.dev:443
-  rest: https://lcd.mocachain.dev
+  rest: https://lcd-api.mocachain.org
 
 readonly: true

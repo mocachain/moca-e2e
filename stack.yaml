@@ -5,10 +5,10 @@
 components:
   moca:
     repo: mocachain/moca
-    ref: 065ad7864a7a64bf6c8bb768096d3ed6d35b5081
+    ref: 50a49d34713e0fba37af023af798fd10c6f57c1f
   moca-storage-provider:
     repo: mocachain/moca-storage-provider
-    ref: 0f258a137601d965c0e6af7c701869413e86e7e4
+    ref: d909145e7ffd0e89afa7874f20107ec82f0b9a3c
   moca-cmd:
     repo: mocachain/moca-cmd
     ref: 43e181da85dec51197ecadd2048618c664b96d99

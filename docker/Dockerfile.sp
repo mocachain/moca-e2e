@@ -1,4 +1,4 @@
-ARG GO_IMAGE=golang:1.26.11-trixie
+ARG GO_IMAGE=golang:1.26.12-trixie@sha256:b2c8c53becd3d01a624909c470eb30447fd04bbdd6785b24dfc6ec9842f73045
 ARG BASE_IMAGE=debian:trixie-slim
 FROM ${GO_IMAGE} AS builder
 

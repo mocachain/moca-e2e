@@ -8,7 +8,7 @@ components:
     ref: 660dd5a4781adb79b3241f0e07d58a695e23ccfa
   moca-storage-provider:
     repo: mocachain/moca-storage-provider
-    ref: 31ef69ed6ee9b8d33bb560fd63e834a7985f268a
+    ref: 1cbe29950153e9ee2bdd00546b781a42f5fb36c1
   moca-cmd:
     repo: mocachain/moca-cmd
     ref: 43e181da85dec51197ecadd2048618c664b96d99
